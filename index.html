@@ -71,6 +71,14 @@ nav ul a:hover,nav ul a:focus-visible{color:var(--ink);background:var(--bg2)}
 #film{width:100%;aspect-ratio:16/10;image-rendering:pixelated;border:4px solid #06180e;box-shadow:8px 8px 0 #2f8a4b}
 @media(max-width:760px){.hf{grid-template-columns:minmax(0,1fr)}}
 
+#fbhw{background:var(--bg2);border-bottom:1px solid var(--line);padding-block:clamp(32px,4vw,56px)}
+.fb{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:clamp(18px,3vw,40px);align-items:center}
+.fb .book{width:72px;height:72px;background:var(--deep);border:3px solid var(--gold);box-shadow:6px 6px 0 var(--line);display:grid;place-items:center}
+.fb .book i{width:40px;height:30px;background:linear-gradient(90deg,var(--ink) 0 46%,var(--deep) 46% 54%,var(--ink) 54%);clip-path:polygon(0 8%,46% 0,50% 10%,54% 0,100% 8%,100% 100%,54% 92%,50% 100%,46% 92%,0 100%)}
+.fb h2{margin:0 0 6px;overflow-wrap:anywhere}
+.fb p{margin:0;color:var(--mute)}
+@media(max-width:760px){.fb{grid-template-columns:minmax(0,1fr)}}
+
 #path{background:var(--bg)}
 .tl{display:grid;gap:0;border-left:4px solid var(--line);margin-left:8px}
 .tl div{position:relative;padding:0 0 28px 28px}
@@ -185,6 +193,15 @@ footer{background:var(--deep);border-top:1px solid var(--line);padding:18px max(
   <canvas id="film" aria-label="Pixel-art scene of a hooded traveller under a starry sky, like a Hogfell video"></canvas>
 </div></section>
 
+<section id="fbhw" class="band"><div class="wrap fb">
+  <div class="book" aria-hidden="true"><i></i></div>
+  <div>
+    <h2>fireboyhateswatergirl</h2>
+    <p>My second YouTube channel, where I talk about web novels.</p>
+  </div>
+  <div class="btns"><a class="btn main" href="https://www.youtube.com/@fireboyhates">Watch on YouTube</a></div>
+</div></section>
+
 <section id="path" class="band"><div class="wrap two">
   <div>
     <h2>The path so far</h2>
@@ -210,7 +227,8 @@ footer{background:var(--deep);border-top:1px solid var(--line);padding:18px max(
   <div class="btns">
     <a class="btn main" href="mailto:danielaopoola@gmail.com">Email me</a>
     <a class="btn" href="https://github.com/opooladaniel">GitHub</a>
-    <a class="btn" href="https://www.youtube.com/@hogfell">YouTube</a>
+    <a class="btn" href="https://www.youtube.com/@hogfell">Hogfell</a>
+    <a class="btn" href="https://www.youtube.com/@fireboyhates">fireboyhateswatergirl</a>
     <a class="btn" href="https://moonfangx2.itch.io/drillman">itch.io</a>
   </div>
 </div></section>
