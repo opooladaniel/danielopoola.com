@@ -6,7 +6,7 @@
 <title>Daniel Opoola</title>
 <meta name="claude:search" content="A personal portfolio website for a computer science student and game and video maker. It opens on an animated pixel-art night sky where a tiny space miner drills an asteroid, then lists projects, a YouTube channel, experience, skills as an inventory grid, and contact links. Dark forest green with starlight gold, pixel lettering. Also called a portfolio, homepage or developer site.">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
-<meta name="description" content="Daniel Opoola: computer science student at the University of Manitoba, game developer and creator of the Hogfell audiobook channel.">
+<meta name="description" content="Daniel Opoola: computer science student at the University of Manitoba, game developer and YouTube creator.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@500;700&family=Figtree:wght@400;600&display=swap" rel="stylesheet">
@@ -59,15 +59,15 @@ nav ul a:hover,nav ul a:focus-visible{color:var(--ink);background:var(--bg2)}
 #dm{width:100%;aspect-ratio:16/9;image-rendering:pixelated;background:#05060f;border:2px solid var(--line)}
 @media(max-width:760px){.card.big{grid-template-columns:minmax(0,1fr)}}
 
-#hogfell{background:var(--leaf);color:#06180e}
-#hogfell .lede{color:#123b22}
+#chan{background:var(--leaf);color:#06180e}
+#chan .lede{color:#123b22}
 .hf{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:center}
 .stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:8px 0 24px}
 .stats div{background:#06180e;color:var(--ink);padding:16px;box-shadow:4px 4px 0 #2f8a4b}
 .stats b{display:block;font-family:"Pixelify Sans",monospace;font-size:clamp(26px,3.4vw,38px);color:var(--gold);line-height:1.1}
 .stats span{font-size:14px;color:var(--mute)}
-#hogfell .btn{border-color:#06180e;color:#06180e;box-shadow:4px 4px 0 #2f8a4b}
-#hogfell .btn.main{background:#06180e;color:var(--leaf)}
+#chan .btn{border-color:#06180e;color:#06180e;box-shadow:4px 4px 0 #2f8a4b}
+#chan .btn.main{background:#06180e;color:var(--leaf)}
 #film{width:100%;aspect-ratio:16/10;image-rendering:pixelated;border:4px solid #06180e;box-shadow:8px 8px 0 #2f8a4b}
 @media(max-width:760px){.hf{grid-template-columns:minmax(0,1fr)}}
 
@@ -108,7 +108,7 @@ footer{background:var(--deep);border-top:1px solid var(--line);padding:18px max(
   <a class="me px" href="#hero"><i></i>Daniel Opoola</a>
   <ul>
     <li><a href="#work">Work</a></li>
-    <li><a href="#hogfell">Hogfell</a></li>
+    <li><a href="#chan">Channels</a></li>
     <li><a href="#path">Path</a></li>
     <li><a href="#contact">Contact</a></li>
   </ul>
@@ -119,7 +119,7 @@ footer{background:var(--deep);border-top:1px solid var(--line);padding:18px max(
   <span class="hint">Click the sky to drop a star</span>
   <div class="hero-txt"><div class="wrap">
     <h1>Daniel Opoola</h1>
-    <p>Computer science student at the University of Manitoba. I write systems code in C and Java, make games in Godot, and run Hogfell, a pixel-art audiobook channel.</p>
+    <p>Computer science student at the University of Manitoba. I write systems code in C and Java, make games in Godot, and make pixel-art audiobooks on YouTube.</p>
     <div class="btns">
       <a class="btn main" href="#work">See my work</a>
       <a class="btn" href="https://moonfangx2.itch.io/drillman">Play DrillMan</a>
@@ -162,7 +162,7 @@ footer{background:var(--deep);border-top:1px solid var(--line);padding:18px max(
     <article class="card">
       <img data-icon="cube" alt="">
       <h3>Animation pipeline</h3>
-      <p>The tooling behind Hogfell: code-drawn pixel-art scenes rendered frame by frame in Python, Three.js chiaroscuro scenes for darker stories, synced to narration and encoded on the GPU.</p>
+      <p>The tooling behind my audiobook channel: code-drawn pixel-art scenes rendered frame by frame in Python, Three.js chiaroscuro scenes for darker stories, synced to narration and encoded on the GPU.</p>
       <div class="tags"><span>Python</span><span>Three.js</span><span>WebGL</span><span>ffmpeg</span></div>
     </article>
 
@@ -175,9 +175,9 @@ footer{background:var(--deep);border-top:1px solid var(--line);padding:18px max(
   </div>
 </div></section>
 
-<section id="hogfell" class="band"><div class="wrap hf">
+<section id="chan" class="band"><div class="wrap hf">
   <div>
-    <h2>Hogfell</h2>
+    <h2>Pixel-art audiobooks</h2>
     <p class="lede">Since 2021 I've been turning long web serials into narrated audiobooks with pixel-art animation, on YouTube and on my own site and app.</p>
     <div class="stats">
       <div><b>2021</b><span>Channel started</span></div>
@@ -185,21 +185,16 @@ footer{background:var(--deep);border-top:1px solid var(--line);padding:18px max(
       <div><b>40</b><span>Chapters voiced by a narrator I hired</span></div>
     </div>
     <p>I write the scenes, run text-to-speech and audio review, and manage the voice actor for the larger series. It's where most of my code ends up being tested by real viewers.</p>
-    <div class="btns" style="margin-top:20px">
-      <a class="btn main" href="https://www.youtube.com/@hogfell">Watch on YouTube</a>
-      <a class="btn" href="https://hogfell.com/">hogfell.com</a>
-    </div>
   </div>
-  <canvas id="film" aria-label="Pixel-art scene of a hooded traveller under a starry sky, like a Hogfell video"></canvas>
+  <canvas id="film" aria-label="Pixel-art scene of a hooded traveller under a starry sky, like one of my audiobook videos"></canvas>
 </div></section>
 
 <section id="fbhw" class="band"><div class="wrap fb">
   <div class="book" aria-hidden="true"><i></i></div>
   <div>
-    <h2>fireboyhateswatergirl</h2>
+    <h2>Web novel talk</h2>
     <p>My second YouTube channel, where I talk about web novels.</p>
   </div>
-  <div class="btns"><a class="btn main" href="https://www.youtube.com/@fireboyhates">Watch on YouTube</a></div>
 </div></section>
 
 <section id="path" class="band"><div class="wrap two">
@@ -209,7 +204,7 @@ footer{background:var(--deep);border-top:1px solid var(--line);padding:18px max(
     <div class="tl">
       <div><small>Expected May 2027</small><h3>BSc Computer Science</h3><p>University of Manitoba. Operating Systems, Algorithms, Theory of Computation, Computer Organization, Human-Computer Interaction.</p></div>
       <div><small>Aug 2026 to now</small><h3>Promotions Councillor, CSSA</h3><p>Promoted the CSSA Game Jam 2026 with narrated promo and theme-reveal videos, and cut the 2026 to 2027 council welcome reel.</p></div>
-      <div><small>2021 to now</small><h3>Founder and developer, Hogfell</h3><p>Audiobook channel, website and mobile app, with a production pipeline I keep rebuilding.</p></div>
+      <div><small>2021 to now</small><h3>Founder and developer, audiobook channel</h3><p>Audiobook channel, website and mobile app, with a production pipeline I keep rebuilding.</p></div>
       <div><small>Jan 7 to 9, 2027</small><h3>CUSEC, Montréal</h3><p>Come say hi at the career fair.</p></div>
     </div>
   </div>
@@ -227,8 +222,6 @@ footer{background:var(--deep);border-top:1px solid var(--line);padding:18px max(
   <div class="btns">
     <a class="btn main" href="mailto:danielaopoola@gmail.com">Email me</a>
     <a class="btn" href="https://github.com/opooladaniel">GitHub</a>
-    <a class="btn" href="https://www.youtube.com/@hogfell">Hogfell</a>
-    <a class="btn" href="https://www.youtube.com/@fireboyhates">fireboyhateswatergirl</a>
     <a class="btn" href="https://moonfangx2.itch.io/drillman">itch.io</a>
   </div>
 </div></section>
@@ -440,7 +433,7 @@ function dmFrame(){
 }
 dmFrame();
 
-/* ---------- Hogfell card scene ---------- */
+/* ---------- audiobook card scene ---------- */
 const fm = document.getElementById('film'), fx = fm.getContext('2d');
 fm.width = 160; fm.height = 100;
 const FS = ['#081a14','#0d2a22','#14392d','#1c4a38','#2a5e47'];
