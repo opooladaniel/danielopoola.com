@@ -4,480 +4,220 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Daniel Opoola</title>
-<meta name="claude:search" content="A personal portfolio website for a computer science student and game and video maker. It opens on an animated pixel-art night sky where a tiny space miner drills an asteroid, then lists projects, a YouTube channel, experience, skills as an inventory grid, and contact links. Dark forest green with starlight gold, pixel lettering. Also called a portfolio, homepage or developer site.">
-<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<meta name="claude:search" content="A pale sky blue developer portfolio for a computer science student in the common two-column layout: a fixed left column with name, title, intro, section navigation and links, and a scrolling right column with About, Experience and Projects entries that show dates, short descriptions and a screenshot. Pale sky blue background with a deep blue accent and a cloudy sky banner across the top, set in Space Grotesk and DM Sans. Also called a portfolio, homepage, resume site or developer site.">
 <meta name="description" content="Daniel Opoola: computer science student at the University of Manitoba, game developer and YouTube creator.">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@500;700&family=Figtree:wght@400;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:dark;--bg:#0b1d15;--bg2:#10281d;--line:#24442f;--ink:#ebf5e6;--mute:#a7c3ac;--leaf:#74d98f;--gold:#ffd25e;--deep:#06120d}
+:root{color-scheme:light;--bg:#e8f3fc;--card:#ffffff;--ink:#0e1a2b;--body:#3d4b5f;--faint:#5d6b7e;--line:#cadcec;--gold:#1d64c8;--leaf:#1d64c8;--on:#ffffff;--glass:rgba(232,243,252,.88);--hh:72px}
 *{box-sizing:border-box;min-width:0}
-html{scroll-behavior:smooth;scroll-padding-top:72px}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Figtree,system-ui,sans-serif;overflow-x:clip}
-a{color:inherit}
-h1,h2,h3,.px{font-family:"Pixelify Sans",ui-monospace,monospace;font-weight:700;line-height:1.05;margin:0}
-h2{font-size:clamp(32px,5vw,48px);margin-bottom:12px}
-h3{font-size:22px}
-p{margin:0 0 12px;max-width:66ch}
-.band{padding-block:clamp(40px,6vw,88px);padding-inline:max(5vw,16px)}
-.wrap{max-width:1240px;margin:0 auto}
-.lede{color:var(--mute);font-size:17px;margin-bottom:32px}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--body);font:400 16px/1.65 "DM Sans",system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+::selection{background:var(--gold);color:var(--on)}
+a{color:var(--ink);text-decoration:none}
+:focus-visible{outline:2px solid var(--gold);outline-offset:3px;border-radius:4px}
+.skip{position:absolute;left:-999px}
+.skip:focus{left:16px;top:16px;background:var(--gold);color:var(--on);padding:8px 12px;z-index:10}
+.shell{max-width:1200px;margin:0 auto;padding:0 clamp(20px,5vw,64px);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:48px}
 
-nav{position:sticky;top:0;z-index:5;background:rgba(6,18,13,.86);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
-nav .wrap{display:flex;align-items:center;gap:20px;padding:12px max(5vw,16px);flex-wrap:wrap}
-nav .me{display:flex;align-items:center;gap:10px;text-decoration:none;font-size:20px}
-nav .me i{width:14px;height:14px;background:var(--gold);clip-path:polygon(50% 0,62% 38%,100% 50%,62% 62%,50% 100%,38% 62%,0 50%,38% 38%)}
-nav ul{display:flex;gap:4px;list-style:none;margin:0 0 0 auto;padding:0;flex-wrap:wrap}
-nav ul a{display:block;padding:8px 12px;text-decoration:none;color:var(--mute);border-radius:6px}
-nav ul a:hover,nav ul a:focus-visible{color:var(--ink);background:var(--bg2)}
+/* top header */
+.top{position:sticky;top:0;z-index:5;height:var(--hh);background:#a8d2f4 url(media/sky.webp) center/cover no-repeat;border-bottom:1px solid rgba(14,26,43,.12)}
+.top .in{max-width:1200px;height:100%;margin:0 auto;padding:0 clamp(20px,5vw,64px);display:flex;align-items:center;justify-content:space-between;gap:24px}
+.brand{display:inline-flex;align-items:center;gap:10px;font:600 15px/1 "Space Grotesk",sans-serif;color:var(--ink);letter-spacing:-.01em}
+.tnav{display:flex;gap:clamp(16px,3vw,32px);list-style:none;margin:0;padding:0}
+.tnav a{font:500 15px/1 "Space Grotesk",sans-serif;color:#1e2b3d;padding:6px 0;border-bottom:2px solid transparent}
+.tnav a:hover{color:var(--ink)}
+.tnav a[aria-current]{color:var(--ink);border-color:var(--ink)}
 
-#hero{position:relative;background:var(--deep)}
-#sky{display:block;width:100%;height:min(62vh,560px);min-height:340px;image-rendering:pixelated;cursor:crosshair}
-.hero-txt{position:absolute;left:0;right:0;bottom:0;padding:24px max(5vw,16px) 36px;background:linear-gradient(transparent,rgba(6,18,13,.92) 45%);pointer-events:none}
-.hero-txt .wrap>*{pointer-events:auto}
-.hero-txt h1{font-size:clamp(40px,7vw,76px);text-shadow:4px 4px 0 var(--deep)}
-.hero-txt p{font-size:clamp(16px,2vw,19px);margin:12px 0 20px;color:var(--ink)}
-.hint{position:absolute;top:14px;right:max(5vw,16px);font-size:13px;color:var(--mute);background:rgba(6,18,13,.7);padding:4px 10px;border-radius:4px}
-.btns{display:flex;gap:12px;flex-wrap:wrap}
-.btn{display:inline-flex;align-items:center;min-height:44px;padding:10px 18px;font-family:"Pixelify Sans",monospace;font-size:17px;text-decoration:none;border:2px solid var(--ink);color:var(--ink);background:transparent;box-shadow:4px 4px 0 var(--deep);transition:transform .12s}
-.btn.main{background:var(--gold);color:#1a1404;border-color:var(--gold)}
-.btn:hover{transform:translate(-2px,-2px);box-shadow:6px 6px 0 var(--deep)}
-.btn:focus-visible,a:focus-visible,button:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+/* left column */
+.side{position:sticky;top:var(--hh);height:calc(100vh - var(--hh));display:flex;flex-direction:column;justify-content:space-between;padding:clamp(48px,8vh,96px) 0}
+.side h1{margin:0;color:var(--ink);font:700 clamp(40px,4.6vw,52px)/1.05 "Space Grotesk",sans-serif;letter-spacing:-.03em;display:flex;align-items:center;gap:14px}
+.role{margin:14px 0 0;color:var(--ink);font-size:20px;font-weight:500}
+.tag{margin:14px 0 0;max-width:34ch;font-size:16px}
+.open{display:inline-flex;align-items:center;gap:8px;margin-top:20px;font:500 13px/1 "Space Grotesk",sans-serif;letter-spacing:.06em;color:var(--leaf)}
+.open::before{content:"";width:7px;height:7px;background:var(--leaf);box-shadow:0 0 0 3px color-mix(in srgb,var(--leaf) 20%,transparent)}
+.nav{list-style:none;padding:0;margin:56px 0 0}
+.nav a{display:flex;align-items:center;gap:16px;padding:9px 0;font:600 12px/1 "Space Grotesk",sans-serif;letter-spacing:.14em;text-transform:uppercase;color:var(--faint)}
+.nav a::before{content:"";width:32px;height:1px;background:currentColor;transition:width .15s}
+.nav a:hover,.nav a.on{color:var(--ink)}
+.nav a:hover::before,.nav a.on::before{width:64px;background:var(--gold)}
+.links{display:flex;gap:22px;flex-wrap:wrap;margin-top:32px;font-size:15px}
+.links a{color:var(--body);display:inline-flex;align-items:center;gap:6px}
+.links a:hover{color:var(--gold)}
 
-#work{background:var(--bg)}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:20px}
-.card{background:var(--bg2);border:2px solid var(--line);padding:22px;display:flex;flex-direction:column;gap:10px;box-shadow:6px 6px 0 var(--deep)}
-.card.big{grid-column:1/-1;display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:28px;align-items:center}
-.card img{width:48px;height:48px;image-rendering:pixelated}
-.card .tags{display:flex;gap:6px;flex-wrap:wrap;margin-top:auto}
-.tags span{font-size:13px;padding:3px 8px;background:var(--deep);color:var(--leaf);border-radius:3px}
-.card ul{margin:0;padding-left:18px;color:var(--mute)}
-.card li{margin-bottom:4px}
-.card .links{display:flex;gap:16px;flex-wrap:wrap}
-.card .links a{color:var(--gold);font-weight:600}
-#dm{width:100%;aspect-ratio:16/9;image-rendering:pixelated;background:#05060f;border:2px solid var(--line)}
-@media(max-width:760px){.card.big{grid-template-columns:minmax(0,1fr)}}
+/* right column */
+main{padding:clamp(48px,8vh,96px) 0}
+section{margin-bottom:112px;scroll-margin-top:calc(var(--hh) + 32px)}
+.sh{display:none}
+.about p{margin:0 0 16px;max-width:60ch}
+.about b{color:var(--ink);font-weight:500}
+.about a{border-bottom:1px solid var(--faint)}
+.about a:hover{color:var(--gold);border-color:var(--gold)}
 
-#chan{background:var(--leaf);color:#06180e}
-#chan .lede{color:#123b22}
-.hf{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:center}
-.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:8px 0 24px}
-.stats div{background:#06180e;color:var(--ink);padding:16px;box-shadow:4px 4px 0 #2f8a4b}
-.stats b{display:block;font-family:"Pixelify Sans",monospace;font-size:clamp(26px,3.4vw,38px);color:var(--gold);line-height:1.1}
-.stats span{font-size:14px;color:var(--mute)}
-#chan .btn{border-color:#06180e;color:#06180e;box-shadow:4px 4px 0 #2f8a4b}
-#chan .btn.main{background:#06180e;color:var(--leaf)}
-#film{width:100%;aspect-ratio:16/10;image-rendering:pixelated;border:4px solid #06180e;box-shadow:8px 8px 0 #2f8a4b}
-@media(max-width:760px){.hf{grid-template-columns:minmax(0,1fr)}}
+.list{list-style:none;padding:0;margin:0;display:grid;gap:12px}
+.entry{display:grid;grid-template-columns:120px minmax(0,1fr);gap:4px 24px;padding:20px;margin:0 -20px;border-radius:8px;transition:background .15s,box-shadow .15s;position:relative}
+.entry:hover{background:var(--card);box-shadow:0 1px 0 var(--line),0 8px 24px rgba(14,40,80,.08)}
+.when{font:600 12px/2.1 "Space Grotesk",sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--faint)}
+.entry h3{margin:0;font-size:16px;font-weight:600;line-height:1.4;color:var(--ink)}
+.entry h3 small{display:block;color:var(--body);font-weight:400;font-size:15px}
+.entry h3 a::after{content:"";position:absolute;inset:0;border-radius:8px}
+.entry h3 .arr{display:inline-block;color:var(--gold);transition:transform .15s;margin-left:4px}
+.entry:hover h3 a,.entry:hover h3 .t{color:var(--gold)}
+.entry:hover .arr{transform:translate(3px,-3px)}
+.entry p{margin:8px 0 0;font-size:15px}
+.sub{position:relative;z-index:1;display:flex;gap:16px;margin-top:10px;font-size:14px;font-weight:500}
+.sub a{color:var(--ink)}
+.sub a:hover{color:var(--gold)}
+.proj .entry{grid-template-columns:200px minmax(0,1fr)}
+.thumb{display:block;width:100%;height:auto;border-radius:6px;border:2px solid var(--line);aspect-ratio:16/9;object-fit:cover;margin-top:4px;background:#111}
+.thumb.tall{object-position:50% 30%}
+.ph{aspect-ratio:16/9;border-radius:6px;border:2px solid var(--line);background:var(--card);display:grid;place-items:center;margin-top:4px;font:500 13px/1.2 "Space Grotesk",sans-serif;color:var(--faint);text-align:center;padding:8px}
 
-#fbhw{background:var(--bg2);border-bottom:1px solid var(--line);padding-block:clamp(32px,4vw,56px)}
-.fb{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:clamp(18px,3vw,40px);align-items:center}
-.fb .book{width:72px;height:72px;background:var(--deep);border:3px solid var(--gold);box-shadow:6px 6px 0 var(--line);display:grid;place-items:center}
-.fb .book i{width:40px;height:30px;background:linear-gradient(90deg,var(--ink) 0 46%,var(--deep) 46% 54%,var(--ink) 54%);clip-path:polygon(0 8%,46% 0,50% 10%,54% 0,100% 8%,100% 100%,54% 92%,50% 100%,46% 92%,0 100%)}
-.fb h2{margin:0 0 6px;overflow-wrap:anywhere}
-.fb p{margin:0;color:var(--mute)}
-@media(max-width:760px){.fb{grid-template-columns:minmax(0,1fr)}}
+.more{display:inline-flex;gap:6px;margin-top:28px;color:var(--ink);font-weight:600}
+.more:hover{color:var(--gold)}
+.foot{font-size:14px;color:var(--faint);max-width:52ch}
+.foot a{color:var(--body)}
+.foot a:hover{color:var(--gold)}
 
-#path{background:var(--bg)}
-.tl{display:grid;gap:0;border-left:4px solid var(--line);margin-left:8px}
-.tl div{position:relative;padding:0 0 28px 28px}
-.tl div::before{content:"";position:absolute;left:-12px;top:4px;width:20px;height:20px;background:var(--gold);clip-path:polygon(50% 0,62% 38%,100% 50%,62% 62%,50% 100%,38% 62%,0 50%,38% 38%)}
-.tl small{color:var(--leaf);font-weight:600;font-size:14px}
-.tl h3{margin:4px 0 6px}
-.tl p{color:var(--mute)}
-.two{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:clamp(24px,5vw,64px)}
-@media(max-width:820px){.two{grid-template-columns:minmax(0,1fr)}}
-.inv{display:grid;grid-template-columns:repeat(auto-fill,minmax(92px,1fr));gap:8px}
-.slot{background:var(--bg2);border:2px solid var(--line);padding:12px 6px 8px;text-align:center;font-size:14px;position:relative}
-.slot b{display:block;font-family:"Pixelify Sans",monospace;font-size:18px;font-weight:500;overflow-wrap:anywhere}
-.slot.main{border-color:var(--gold)}
-.slot.main::after{content:"";position:absolute;right:5px;top:5px;width:10px;height:10px;background:var(--gold);clip-path:polygon(50% 0,62% 38%,100% 50%,62% 62%,50% 100%,38% 62%,0 50%,38% 38%)}
-.inv h3{grid-column:1/-1;font-size:17px;color:var(--mute);margin-top:12px}
-
-#contact{background:var(--deep);text-align:center}
-#contact p{margin-inline:auto;color:var(--mute)}
-#contact .btns{justify-content:center;margin-top:24px}
-.mail{font-family:"Pixelify Sans",monospace;font-size:clamp(22px,4vw,36px);color:var(--gold);word-break:break-word}
-footer{background:var(--deep);border-top:1px solid var(--line);padding:18px max(5vw,16px);font-size:14px;color:var(--mute);display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px}
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.btn{transition:none}}
+@media(max-width:1000px){
+  .shell{grid-template-columns:minmax(0,1fr);gap:0}
+  .side{position:static;height:auto;padding-bottom:16px}
+  .nav{display:none}
+  .sh{display:block;position:sticky;top:var(--hh);z-index:2;margin:0 -20px 16px;padding:14px 20px;background:var(--glass);backdrop-filter:blur(8px);font:600 13px/1 "Space Grotesk",sans-serif;letter-spacing:.14em;text-transform:uppercase;color:var(--ink)}
+  main{padding-top:40px}
+  section{margin-bottom:80px}
+}
+@media(max-width:560px){.entry,.proj .entry{grid-template-columns:minmax(0,1fr)}.entry .when,.entry>.ph,.entry>img{order:-1}}
+@media (prefers-reduced-motion: reduce){html{scroll-behavior:auto}*{transition:none!important}}
 </style>
 </head>
 <body>
-<nav><div class="wrap">
-  <a class="me px" href="#hero"><i></i>Daniel Opoola</a>
-  <ul>
-    <li><a href="#work">Work</a></li>
-    <li><a href="#chan">Channels</a></li>
-    <li><a href="#path">Path</a></li>
-    <li><a href="#contact">Contact</a></li>
-  </ul>
-</div></nav>
+<a class="skip" href="#about">Skip to content</a>
+<header class="top">
+  <div class="in">
+    <a class="brand" href="index.html">Daniel Opoola</a>
+    <nav aria-label="Site">
+      <ul class="tnav">
+        <li><a href="index.html" aria-current="page">Home</a></li>
+        <li><a href="index.html#projects">Projects</a></li>
+        <li><a href="blog/index.html">Blog</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+<div class="shell">
 
-<header id="hero">
-  <canvas id="sky" aria-label="Animated pixel-art night sky over green hills, with a small miner drilling a floating asteroid"></canvas>
-  <span class="hint">Click the sky to drop a star</span>
-  <div class="hero-txt"><div class="wrap">
+<header class="side">
+  <div>
     <h1>Daniel Opoola</h1>
-    <p>Computer science student at the University of Manitoba. I write systems code in C and Java, make games in Godot, and make pixel-art audiobooks on YouTube.</p>
-    <div class="btns">
-      <a class="btn main" href="#work">See my work</a>
-      <a class="btn" href="https://moonfangx2.itch.io/drillman">Play DrillMan</a>
-      <a class="btn" href="https://github.com/opooladaniel">GitHub</a>
-    </div>
-  </div></div>
+    <p class="role">Computer Science, University of Manitoba</p>
+    <p class="tag">I write systems code in C and Java, make games in Godot, and build the tools behind my own animated audiobooks.</p>
+    <div class="open">Open to internships and new-grad roles</div>
+    <nav aria-label="Sections">
+      <ul class="nav">
+        <li><a href="#about">About</a></li>
+        <li><a href="#experience">Experience</a></li>
+        <li><a href="#projects">Projects</a></li>
+      </ul>
+    </nav>
+  </div>
+  <div class="links">
+    <a href="https://github.com/opooladaniel">GitHub</a>
+    <a href="https://moonfangx2.itch.io/drillman">itch.io</a>
+    <a href="mailto:danielaopoola@gmail.com">danielaopoola@gmail.com</a>
+  </div>
 </header>
 
-<section id="work" class="band"><div class="wrap">
-  <h2>Things I've built</h2>
-  <p class="lede">Games, operating systems internals, and the tools behind a long-running animation channel.</p>
-  <div class="grid">
-    <article class="card big">
-      <div>
-        <img data-icon="drill" alt="">
-        <h3>DrillMan</h3>
-        <p>Humanity reached the stars to strip-mine them, and God is not pleased. A pixel-art endless runner made with my brother Emmanuel for the UManitoba CSSA Game Jam: mine asteroids, dodge celestial hazards, hit rising quotas and survive the boss fight.</p>
-        <ul>
-          <li>Asteroid mining, hazards, escalating quotas and a boss</li>
-          <li>Original sprites, voice lines and music</li>
-          <li>Playable in the browser</li>
-        </ul>
-        <div class="links"><a href="https://moonfangx2.itch.io/drillman">Play on itch.io</a><a href="https://github.com/opooladaniel/Drillman">Source on GitHub</a></div>
-        <div class="tags"><span>Godot 4</span><span>GDScript</span><span>Git</span><span>Nov 2026</span></div>
-      </div>
-      <canvas id="dm" aria-label="Pixel-art miner drilling through an asteroid field"></canvas>
-    </article>
+<main>
+  <section id="about" aria-label="About me" class="about">
+    <h2 class="sh">About</h2>
+    <p>I'm a fourth-year computer science student in Winnipeg, graduating in <b>May 2027</b>. Most of what I build sits where engineering meets storytelling: a game made in a weekend, a scheduler simulator for an operating systems course, or the pipeline that turns a web novel into an animated audiobook.</p>
+    <p>Since 2021 I've run a YouTube channel that adapts long web serials into narrated audiobooks with pixel-art animation. That's where I learned to ship on a schedule, write my own tools in Python and Three.js, and manage a hired voice actor. I also run a second channel where I talk about web novels.</p>
+    <p>Outside of class I read a lot of progression fantasy, cultivation stories and manhwa, draw pixel art in code, and make videos for the CSSA game jam. I'll be at <b>CUSEC in Montréal, January 7 to 9</b>, so come say hi.</p>
+  </section>
 
-    <article class="card">
-      <img data-icon="chip" alt="">
-      <h3>Operating systems projects</h3>
-      <ul>
-        <li>FAT32 disk-image reader that walks directories and extracts files with raw open, read and lseek</li>
-        <li>Multi-level feedback queue scheduler simulator with worker threads, mutexes and condition variables</li>
-        <li>ELF binary parser and a process supervisor driven by signals</li>
-      </ul>
-      <div class="tags"><span>C</span><span>POSIX</span><span>pthreads</span><span>2026</span></div>
-    </article>
+  <section id="experience" aria-label="Experience">
+    <h2 class="sh">Experience</h2>
+    <ol class="list">
+      <li class="entry">
+        <span class="when">2026 &ndash; 27</span>
+        <div>
+          <h3><span class="t">Promotions Councillor</span><small>Computer Science Students' Association, UManitoba</small></h3>
+          <p>Made the promo and theme-reveal videos for the CSSA Game Jam 2026, plus the welcome reel introducing the year's student staff.</p>
+        </div>
+      </li>
+      <li class="entry">
+        <span class="when">Since 2021</span>
+        <div>
+          <h3><span class="t">Founder and developer</span><small>YouTube audiobook channel, website and app</small></h3>
+          <p>Adapt web serials into narrated, animated audiobooks. Built the production pipeline: code-drawn pixel-art scenes rendered frame by frame in Python, Three.js chiaroscuro scenes, narration sync and GPU encoding. Hired and managed a voice actor for a 40-chapter series.</p>
+        </div>
+      </li>
+    </ol>
+  </section>
 
-    <article class="card">
-      <img data-icon="cube" alt="">
-      <h3>Animation pipeline</h3>
-      <p>The tooling behind my audiobook channel: code-drawn pixel-art scenes rendered frame by frame in Python, Three.js chiaroscuro scenes for darker stories, synced to narration and encoded on the GPU.</p>
-      <div class="tags"><span>Python</span><span>Three.js</span><span>WebGL</span><span>ffmpeg</span></div>
-    </article>
+  <section id="projects" aria-label="Projects" class="proj">
+    <h2 class="sh">Projects</h2>
+    <ul class="list">
+      <li class="entry">
+        <img class="thumb" src="media/drillman-mining.webp" width="1280" height="720" alt="DrillMan gameplay: the miner drills asteroids while an angel and an exploding sun close in" loading="lazy">
+        <div>
+          <h3><a href="https://moonfangx2.itch.io/drillman">DrillMan<span class="arr" aria-hidden="true">&#8599;</span></a></h3>
+          <p>A pixel-art endless runner made with my brother Emmanuel at the UManitoba CSSA Game Jam. Humanity reached the stars to strip-mine them, and God is not pleased: mine asteroids, hit rising quotas and survive a boss fight with Zeus. Original sprites, voice lines and music.</p>
+          <div class="sub"><a href="https://github.com/opooladaniel/Drillman">Source code</a></div>
+        </div>
+      </li>
+      <li class="entry">
+        <img class="thumb" src="media/edge-of-collapse-cover.webp" width="1280" height="720" alt="Edge of Collapse title art: a pixel-art astronaut on a snowy slope under a starry sky" loading="lazy">
+        <div>
+          <h3><a href="https://moonfangx2.itch.io/edge-of-collapse">Edge of Collapse<span class="arr" aria-hidden="true">&#8599;</span></a></h3>
+          <p>A 2D pixel-art side-scrolling platformer about escaping a world that is falling apart behind you, with platforming challenges, obstacles and threats chasing you down. Made in Godot with a teammate, and playable in the browser.</p>
+        </div>
+      </li>
+      <li class="entry">
+        <div class="ph" aria-hidden="true">C &middot; POSIX</div>
+        <div>
+          <h3><span class="t">Operating systems projects</span></h3>
+          <p>A FAT32 disk-image reader that walks directories and extracts files with raw open, read and lseek. A multi-level feedback queue scheduler simulator with worker threads, mutexes and condition variables. An ELF binary parser and a process supervisor driven by signals.</p>
+        </div>
+      </li>
+      <li class="entry">
+        <div class="ph" aria-hidden="true">SQL &middot; JDBC</div>
+        <div>
+          <h3><span class="t">IMDb movie database</span></h3>
+          <p>A team project for COMP 3380 (Databases): a relational database built from the IMDb dataset, with a Python loader that filters and populates the tables and a Java app for running queries over JDBC. It validates input, guards against SQL injection, and can clear and reload the data.</p>
+        </div>
+      </li>
+      <li class="entry">
+        <div class="ph" aria-hidden="true">Three.js &middot; ffmpeg</div>
+        <div>
+          <h3><span class="t">Animation pipeline</span></h3>
+          <p>The tooling behind my channel's videos: pixel-art scenes drawn in code and rendered frame by frame, Three.js scenes lit by a single hard light, synced to narration and subtitles and encoded on the GPU.</p>
+        </div>
+      </li>
+      <li class="entry">
+        <div class="ph" aria-hidden="true">HCI study</div>
+        <div>
+          <h3><span class="t">Wardrobe Management System</span></h3>
+          <p>Two interactive outfit-building prototypes with competing navigation designs, compared in a controlled experiment on completion time, error rate and efficiency.</p>
+        </div>
+      </li>
+    </ul>
+    <a class="more" href="https://github.com/opooladaniel">More on GitHub <span aria-hidden="true">&rarr;</span></a>
+  </section>
 
-    <article class="card">
-      <img data-icon="hanger" alt="">
-      <h3>Wardrobe Management System</h3>
-      <p>Two interactive outfit-building prototypes that test competing navigation designs, measured in a controlled experiment on completion time, error rate and efficiency.</p>
-      <div class="tags"><span>HCI</span><span>Prototyping</span><span>Usability testing</span><span>Fall 2026</span></div>
-    </article>
-  </div>
-</div></section>
 
-<section id="chan" class="band"><div class="wrap hf">
-  <div>
-    <h2>Pixel-art audiobooks</h2>
-    <p class="lede">Since 2021 I've been turning long web serials into narrated audiobooks with pixel-art animation, on YouTube and on my own site and app.</p>
-    <div class="stats">
-      <div><b>2021</b><span>Channel started</span></div>
-      <div><b>3</b><span>Places to listen: YouTube, web, app</span></div>
-      <div><b>40</b><span>Chapters voiced by a narrator I hired</span></div>
-    </div>
-    <p>I write the scenes, run text-to-speech and audio review, and manage the voice actor for the larger series. It's where most of my code ends up being tested by real viewers.</p>
-  </div>
-  <canvas id="film" aria-label="Pixel-art scene of a hooded traveller under a starry sky, like one of my audiobook videos"></canvas>
-</div></section>
-
-<section id="fbhw" class="band"><div class="wrap fb">
-  <div class="book" aria-hidden="true"><i></i></div>
-  <div>
-    <h2>Web novel talk</h2>
-    <p>My second YouTube channel, where I talk about web novels.</p>
-  </div>
-</div></section>
-
-<section id="path" class="band"><div class="wrap two">
-  <div>
-    <h2>The path so far</h2>
-    <p class="lede">Graduating May 2027 and looking for software roles.</p>
-    <div class="tl">
-      <div><small>Expected May 2027</small><h3>BSc Computer Science</h3><p>University of Manitoba. Operating Systems, Algorithms, Theory of Computation, Computer Organization, Human-Computer Interaction.</p></div>
-      <div><small>Aug 2026 to now</small><h3>Promotions Councillor, CSSA</h3><p>Promoted the CSSA Game Jam 2026 with narrated promo and theme-reveal videos, and cut the 2026 to 2027 council welcome reel.</p></div>
-      <div><small>2021 to now</small><h3>Founder and developer, audiobook channel</h3><p>Audiobook channel, website and mobile app, with a production pipeline I keep rebuilding.</p></div>
-      <div><small>Jan 7 to 9, 2027</small><h3>CUSEC, Montréal</h3><p>Come say hi at the career fair.</p></div>
-    </div>
-  </div>
-  <div>
-    <h2>Inventory</h2>
-    <p class="lede">Tools I reach for most. Starred ones are what I use every week.</p>
-    <div class="inv" id="inv"></div>
-  </div>
-</div></section>
-
-<section id="contact" class="band"><div class="wrap">
-  <h2>Say hello</h2>
-  <p>Open to internships and new-grad software roles. The fastest way to reach me is email.</p>
-  <p class="mail">danielaopoola@gmail.com</p>
-  <div class="btns">
-    <a class="btn main" href="mailto:danielaopoola@gmail.com">Email me</a>
-    <a class="btn" href="https://github.com/opooladaniel">GitHub</a>
-    <a class="btn" href="https://moonfangx2.itch.io/drillman">itch.io</a>
-  </div>
-</div></section>
-<footer><span>Daniel Opoola, Winnipeg</span><span>Every star on this page is drawn in code</span></footer>
+  <p class="foot">Plain HTML and CSS, hosted on GitHub Pages. Coursework includes Operating Systems, Algorithms, Theory of Computation, Computer Organization and Human-Computer Interaction.</p>
+</main>
+</div>
 
 <script>
 {
-const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
-const B = [[0,8,2,10],[12,4,14,6],[3,11,1,9],[15,7,13,5]];
-const dith = (x,y) => B[y&3][x&3]/16;
-
-/* sprites: letters map to palette */
-const PAL = {k:'#06120d',w:'#ebf5e6',g:'#ffd25e',o:'#e08a2e',l:'#74d98f',d:'#2f8a4b',s:'#7f8c99',S:'#4a5563',b:'#5fb4ff',r:'#d8473b',p:'#c9b8ff',m:'#a7c3ac',n:'#8a5a3c'};
-const SPR = {
-  miner:[
-    '...kkkk...',
-    '..kggggk..',
-    '.kgbbbbgk.',
-    '.kgbwbbgk.',
-    '.kggggggk.',
-    '..kddddk..',
-    '.kddlldkSk',
-    'kddlllddSs',
-    'kddlldkSss',
-    '.kddddk.Ss',
-    '..kk.kk...',
-    '..kk.kk...'],
-  drill:[
-    '..........',
-    '...kkk....',
-    '..kgggk...',
-    '..kgggk...',
-    '..kkdkk...',
-    '.kddddk...',
-    '.kddddkSS.',
-    '.kddddksSS',
-    '.kddddkSS.',
-    '..kk.kk...'],
-  chip:[
-    '.s.s.s.s..',
-    'kkkkkkkkk.',
-    'klllllllks',
-    'kldddddlk.',
-    'kldgggdlks',
-    'kldgggdlk.',
-    'kldddddlks',
-    'klllllllk.',
-    'kkkkkkkkk.',
-    '.s.s.s.s..'],
-  cube:[
-    '....kk....',
-    '..kkllkk..',
-    'kkllllllkk',
-    'kdkkllkkgk',
-    'kdddkkgggk',
-    'kdddkggggk',
-    'kdddkggggk',
-    '.kddkggk..',
-    '..kkkkk...',
-    '..........'],
-  hanger:[
-    '....kk....',
-    '...k..k...',
-    '......k...',
-    '.....k....',
-    '....kgk...',
-    '...kgggk..',
-    '..kgggggk.',
-    '.kgggggggk',
-    'kkkkkkkkkk',
-    '..........']
-};
-function spriteURL(rows, scale){
-  const c = document.createElement('canvas'); c.width = rows[0].length*scale; c.height = rows.length*scale;
-  const x = c.getContext('2d');
-  rows.forEach((r,j)=>[...r].forEach((ch,i)=>{ if(PAL[ch]){ x.fillStyle=PAL[ch]; x.fillRect(i*scale,j*scale,scale,scale); } }));
-  return c.toDataURL();
-}
-document.querySelectorAll('img[data-icon]').forEach(img=>{ img.src = spriteURL(SPR[img.dataset.icon], 5); });
-function blit(ctx, rows, x0, y0, flip){
-  const w = rows[0].length;
-  rows.forEach((r,j)=>[...r].forEach((ch,i)=>{ if(PAL[ch]){ ctx.fillStyle=PAL[ch]; ctx.fillRect(Math.round(x0+(flip?w-1-i:i)),Math.round(y0+j),1,1); } }));
-}
-
-/* seeded random + 1D noise */
-let seed = 7;
-const rnd = () => (seed = (seed*16807)%2147483647)/2147483647;
-const noise = (arr,x)=>{ const i=Math.floor(x), f=x-i, a=arr[((i%arr.length)+arr.length)%arr.length], b=arr[(((i+1)%arr.length)+arr.length)%arr.length]; return a+(b-a)*(f*f*(3-2*f)); };
-
-/* ---------- hero sky ---------- */
-const sky = document.getElementById('sky'), sx = sky.getContext('2d');
-let W=320, H=180, bg, stars=[], hills=[], shoot=null, burst=[], sparks=[], mx=0, t0=performance.now();
-const SKY = ['#06120d','#0a1d1a','#0f2a2c','#17383a','#21474a','#2e5a55'];
-function build(){
-  H = 180; W = Math.max(200, Math.round(H * sky.clientWidth / Math.max(1,sky.clientHeight)));
-  sky.width = W; sky.height = H;
-  bg = document.createElement('canvas'); bg.width = W+40; bg.height = H;
-  const b = bg.getContext('2d');
-  for(let y=0;y<H;y++) for(let x=0;x<W+40;x++){
-    const t = (y/H)*(SKY.length-1) + dith(x,y) - .5;
-    b.fillStyle = SKY[Math.max(0,Math.min(SKY.length-1,Math.round(t)))]; b.fillRect(x,y,1,1);
-  }
-  seed = 11; stars = [];
-  for(let i=0;i<Math.round(W*H/90);i++) stars.push({x:rnd()*(W+40), y:rnd()*H*.75, z:rnd(), p:rnd()*6.3});
-  hills = [0,1,2].map(k=>{ const a=[]; for(let i=0;i<40;i++) a.push(rnd()); return a; });
-}
-function planet(ctx, cx, cy, r){
-  for(let y=-r;y<=r;y++) for(let x=-r;x<=r;x++){
-    const d = x*x+y*y; if(d>r*r) continue;
-    const l = (-(x)*.6 - y*.5)/r + .25 + dith(x+cx,y+cy)*.5;
-    ctx.fillStyle = l>.75?'#f3f0c8':l>.45?'#d9d39a':l>.15?'#a7a56b':l>-.2?'#5c6a48':'#24372a';
-    ctx.fillRect(cx+x,cy+y,1,1);
-  }
-  ctx.fillStyle='#24372a';
-  [[-.3,-.2,.18],[.25,.3,.12],[.1,-.45,.08]].forEach(([a,b,s])=>{ ctx.globalAlpha=.35; ctx.beginPath(); ctx.arc(cx+a*r,cy+b*r,s*r,0,7); ctx.fill(); });
-  ctx.globalAlpha=1;
-}
-function hill(ctx, arr, base, amp, freq, off, col, col2){
-  for(let x=0;x<W;x++){
-    const h = base - noise(arr,(x+off)*freq)*amp;
-    ctx.fillStyle = col; ctx.fillRect(x, Math.round(h), 1, H);
-    ctx.fillStyle = col2; ctx.fillRect(x, Math.round(h), 1, 1);
-  }
-}
-function asteroid(ctx, cx, cy){
-  const r = 13;
-  for(let y=-r;y<=r;y++) for(let x=-r-4;x<=r+4;x++){
-    const ang = Math.atan2(y,x), rr = r*(1+.18*Math.sin(ang*3)+.1*Math.cos(ang*5));
-    if((x*x)/1.25+y*y > rr*rr) continue;
-    const l = (-x*.5 - y*.7)/r + dith(x+cx,y+cy)*.6;
-    ctx.fillStyle = l>.6?'#a7a0a8':l>.1?'#7a7180':l>-.4?'#524a5a':'#2c2733';
-    ctx.fillRect(cx+x,cy+y,1,1);
-  }
-  ctx.fillStyle='#2c2733'; ctx.fillRect(cx-4,cy+2,3,2); ctx.fillRect(cx+6,cy-3,2,2);
-  ctx.fillStyle='#ffd25e'; ctx.fillRect(cx+2,cy+6,1,1); ctx.fillRect(cx-7,cy-1,1,1);
-}
-function frame(now){
-  const t = (now - t0)/1000;
-  const ox = mx*14;
-  sx.drawImage(bg, -20-ox*.2, 0);
-  for(const s of stars){
-    const tw = Math.sin(t*(1+s.z*2)+s.p);
-    const x = Math.round(((s.x - 20 - ox*(.2+s.z*.4)) % (W+40) + W+40) % (W+40)), y = Math.round(s.y);
-    if(s.z>.93){ sx.fillStyle = tw>0?'#ffd25e':'#ebf5e6'; sx.fillRect(x,y,1,1); if(tw>.3){ sx.globalAlpha=.6; sx.fillRect(x-1,y,3,1); sx.fillRect(x,y-1,1,3); sx.globalAlpha=1; } }
-    else { sx.fillStyle = tw>.2?'#ebf5e6':'#6f8f80'; sx.globalAlpha = .4+s.z*.6; sx.fillRect(x,y,1,1); sx.globalAlpha=1; }
-  }
-  planet(sx, Math.round(W*.2 - ox*.3), 42, 22);
-  // shooting star
-  if(!shoot && !reduce && Math.random()<.006) shoot = {x:W*(.3+Math.random()*.7), y:5+Math.random()*30, v:120+Math.random()*60, life:0};
-  if(shoot){
-    shoot.life += 1/60; const x = shoot.x - shoot.life*shoot.v, y = shoot.y + shoot.life*shoot.v*.45;
-    for(let i=0;i<14;i++){ sx.globalAlpha = 1-i/14; sx.fillStyle = i<2?'#ffffff':'#ffd25e'; sx.fillRect(Math.round(x+i*2), Math.round(y-i*.9), 1, 1); }
-    sx.globalAlpha=1; if(shoot.life>1.2) shoot=null;
-  }
-  // asteroid + miner
-  const ax = Math.round(W*.72 - ox*.5), ay = Math.round(H*.42 + Math.sin(t*1.3)*3);
-  asteroid(sx, ax, ay);
-  blit(sx, SPR.miner, ax-16, ay-19 + (Math.sin(t*12)>0?0:1), false);
-  if(!reduce && Math.random()<.5) sparks.push({x:ax-6, y:ay-11, vx:Math.random()*30-5, vy:-Math.random()*30, l:0});
-  sparks = sparks.filter(p=>(p.l+=1/60)<.6);
-  for(const p of sparks){ sx.fillStyle = p.l<.2?'#ffffff':p.l<.4?'#ffd25e':'#e08a2e'; sx.fillRect(Math.round(p.x+p.vx*p.l), Math.round(p.y+p.vy*p.l+40*p.l*p.l), 1, 1); }
-  // hills
-  hill(sx, hills[0], H*.72, 22, .03, ox*.6+t*(reduce?0:2), '#123326', '#1f4a36');
-  hill(sx, hills[1], H*.84, 18, .05, ox*1.1+t*(reduce?0:5), '#0c261b', '#2f8a4b');
-  hill(sx, hills[2], H*.95, 12, .08, ox*1.8+t*(reduce?0:9), '#06120d', '#163a28');
-  // dropped stars
-  burst = burst.filter(b=>(b.l+=1/60)<2.5);
-  for(const b of burst){
-    const r = Math.round(b.l*6);
-    sx.fillStyle = '#ffd25e'; sx.globalAlpha = Math.max(0,1-b.l/2.5);
-    sx.fillRect(b.x-r,b.y,r*2+1,1); sx.fillRect(b.x,b.y-r,1,r*2+1);
-    sx.fillRect(b.x-1,b.y-1,3,3); sx.globalAlpha=1;
-  }
-  if(!reduce) requestAnimationFrame(frame);
-}
-sky.addEventListener('pointermove', e=>{ const r = sky.getBoundingClientRect(); mx = (e.clientX - r.left)/r.width - .5; });
-sky.addEventListener('click', e=>{
-  const r = sky.getBoundingClientRect(), x = Math.round((e.clientX-r.left)/r.width*W), y = Math.round((e.clientY-r.top)/r.height*H);
-  burst.push({x,y,l:0}); stars.push({x:x+20+mx*14*.6, y, z:.95+Math.random()*.05, p:0});
-  if(reduce) frame(performance.now());
-});
-const ro = new ResizeObserver(()=>{ build(); if(reduce) frame(performance.now()); });
-ro.observe(sky);
-build();
-requestAnimationFrame(frame);
-
-/* ---------- DrillMan card scene ---------- */
-const dm = document.getElementById('dm'), dx = dm.getContext('2d');
-dm.width = 160; dm.height = 90;
-let rocks = [], dmT = 0;
-seed = 3;
-for(let i=0;i<7;i++) rocks.push({x:rnd()*200, y:10+rnd()*60, r:3+rnd()*6, v:20+rnd()*30, gold:rnd()<.35});
-const dmStars = Array.from({length:60},()=>({x:rnd()*160,y:rnd()*90,v:4+rnd()*20}));
-function dmFrame(){
-  dmT += 1/60;
-  dx.fillStyle='#05060f'; dx.fillRect(0,0,160,90);
-  for(const s of dmStars){ const x = ((s.x - dmT*s.v)%160+160)%160; dx.fillStyle = s.v>16?'#ebf5e6':'#4a5563'; dx.fillRect(Math.round(x),Math.round(s.y),1,1); }
-  for(const r of rocks){
-    let x = ((r.x - dmT*r.v)%200+200)%200 - 20;
-    for(let y=-r.r;y<=r.r;y++) for(let xx=-r.r;xx<=r.r;xx++){ if(xx*xx+y*y>r.r*r.r) continue; const l=(-xx-y)/r.r+dith(xx,y);
-      dx.fillStyle = l>.6?'#a7a0a8':l>-.2?'#6b6272':'#2c2733'; dx.fillRect(Math.round(x+xx),Math.round(r.y+y),1,1); }
-    if(r.gold){ dx.fillStyle='#ffd25e'; dx.fillRect(Math.round(x)-1,Math.round(r.y),2,2); }
-  }
-  const my = 45 + Math.sin(dmT*2)*10;
-  dx.fillStyle='#5fb4ff'; for(let i=0;i<4;i++){ dx.globalAlpha=.5-i*.1; dx.fillRect(28-i*3-(dmT*60%3), Math.round(my)+6, 2, 2); } dx.globalAlpha=1;
-  blit(dx, SPR.miner, 30, Math.round(my), false);
-  dx.fillStyle='#ffd25e'; dx.font='8px monospace'; dx.fillText('QUOTA '+(Math.floor(dmT*7)%1000).toString().padStart(3,'0')+'/999', 4, 10);
-  if(!reduce) requestAnimationFrame(dmFrame);
-}
-dmFrame();
-
-/* ---------- audiobook card scene ---------- */
-const fm = document.getElementById('film'), fx = fm.getContext('2d');
-fm.width = 160; fm.height = 100;
-const FS = ['#081a14','#0d2a22','#14392d','#1c4a38','#2a5e47'];
-seed = 19;
-const fStars = Array.from({length:70},()=>({x:Math.floor(rnd()*160),y:Math.floor(rnd()*60),p:rnd()*6}));
-const traveller = [
-  '...kkk...',
-  '..kmmmk..',
-  '.kmmkmmk.',
-  '.kmkwkmk.',
-  '.kmmmmmk.',
-  'kmmmmmmmk',
-  'kmmmmmmmkn',
-  'kmmmmmmmkn',
-  '.kmmmmmk.n',
-  '.kmmmmmk.n',
-  '..kk.kk..n'];
-function fmFrame(){
-  const t = performance.now()/1000;
-  for(let y=0;y<100;y++){ const c = Math.max(0,Math.min(4,Math.round(y/100*4 + dith(0,y)-.5))); fx.fillStyle = FS[c]; fx.fillRect(0,y,160,1); }
-  for(const s of fStars){ fx.fillStyle = Math.sin(t*2+s.p)>.3?'#ffd25e':'#a7c3ac'; fx.fillRect(s.x,s.y,1,1); }
-  fx.fillStyle='#f3f0c8'; fx.beginPath(); fx.arc(120,24,9,0,7); fx.fill(); fx.fillStyle=FS[1]; fx.beginPath(); fx.arc(124,21,8,0,7); fx.fill();
-  fx.fillStyle='#0b2219'; for(let x=0;x<160;x++){ const h = 70 - Math.sin(x*.05)*8 - Math.sin(x*.13+1)*3; fx.fillRect(x,Math.round(h),1,40); }
-  fx.fillStyle='#06120d'; for(let x=0;x<160;x++){ const h = 84 - Math.sin(x*.03+2)*5; fx.fillRect(x,Math.round(h),1,20); }
-  // trees
-  [[18,80],[30,78],[136,82],[148,79]].forEach(([x,y])=>{ fx.fillStyle='#06120d'; for(let i=0;i<10;i++) fx.fillRect(x-Math.floor(i/2),y-14+i,i+1,1); fx.fillRect(x,y-4,1,4); });
-  // fire
-  const fl = Math.sin(t*14)>0;
-  fx.fillStyle='#e08a2e'; fx.fillRect(86,80,3,2); fx.fillStyle='#ffd25e'; fx.fillRect(87,fl?77:78,1,3);
-  fx.globalAlpha=.12; fx.fillStyle='#ffd25e'; fx.beginPath(); fx.arc(87,80,14,0,7); fx.fill(); fx.globalAlpha=1;
-  blit(fx, traveller, 70, 73, false);
-  // captions bar
-  fx.fillStyle='rgba(6,18,13,.8)'; fx.fillRect(20,90,120,8);
-  fx.fillStyle='#ebf5e6'; fx.font='6px monospace'; fx.fillText('Chapter 1', 64, 96);
-  if(!reduce) requestAnimationFrame(fmFrame);
-}
-fmFrame();
-
-/* ---------- inventory ---------- */
-const inv = [
-  ['Languages',[['Java','main'],['C','main'],['Python',''],['SQL',''],['GDScript',''],['C++',''],['Rust',''],['Go',''],['HTML/CSS','']]],
-  ['Tools',[['Git',''],['Linux',''],['Godot','main'],['SQLite',''],['Three.js',''],['ffmpeg','']]]
-];
-document.getElementById('inv').innerHTML = inv.map(([h,items])=>`<h3>${h}</h3>`+items.map(([n,m])=>`<div class="slot${m?' main':''}"><b>${n}</b></div>`).join('')).join('');
+const links=[...document.querySelectorAll('.nav a')];
+const spy=()=>{ let cur=links[0]; links.forEach(a=>{ const s=document.querySelector(a.getAttribute('href')); if(s.getBoundingClientRect().top<innerHeight*.35) cur=a; }); links.forEach(a=>a.classList.toggle('on',a===cur)); };
+addEventListener('scroll',spy,{passive:true}); spy();
 }
 </script>
 </body>
