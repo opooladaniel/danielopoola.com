@@ -1,4 +1,5 @@
 :root{color-scheme:light;--bg:#e8f3fc;--card:#ffffff;--ink:#0e1a2b;--body:#3d4b5f;--faint:#5d6b7e;--line:#cadcec;--blue:#1d64c8;--glass:rgba(232,243,252,.88);--hh:72px}
+html[data-theme=dark]{color-scheme:dark;--bg:#081024;--card:#101c36;--ink:#eef3fb;--body:#b8c5d9;--faint:#8b9bb4;--line:#22335a;--blue:#7db8ff;--glass:rgba(8,16,36,.88)}
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--body);font:400 17px/1.75 "DM Sans",system-ui,sans-serif;-webkit-font-smoothing:antialiased}
 ::selection{background:var(--blue);color:#fff}
@@ -25,6 +26,26 @@ b{color:var(--ink);font-weight:600}
 .tnav a{font:500 15px/1 "Space Grotesk",sans-serif;color:#1e2b3d;text-decoration:none;padding:6px 0;border-bottom:2px solid transparent}
 .tnav a:hover{color:var(--ink)}
 .tnav a[aria-current]{color:var(--ink);border-color:var(--ink)}
+
+/* header right side + light/dark switch */
+.hr{display:flex;align-items:center;gap:clamp(16px,3vw,28px)}
+.mode{display:grid;place-items:center;width:36px;height:36px;padding:0;border:1px solid rgba(14,26,43,.18);border-radius:50%;background:rgba(255,255,255,.55);color:#1e2b3d;cursor:pointer;transition:background .15s}
+.mode:hover{background:rgba(255,255,255,.85)}
+.mode .sun{display:none}
+html[data-theme=dark] .mode{border-color:rgba(255,255,255,.22);background:rgba(10,20,48,.55);color:#f3d98a}
+html[data-theme=dark] .mode:hover{background:rgba(10,20,48,.85)}
+html[data-theme=dark] .mode .moon{display:none}
+html[data-theme=dark] .mode .sun{display:block}
+html[data-theme=dark] .top{background-color:#0a1430;border-bottom-color:rgba(255,255,255,.1)}
+html[data-theme=dark] .tnav a{color:#c9d6ea}
+html[data-theme=dark] .tnav a:hover,html[data-theme=dark] .tnav a[aria-current]{color:#ffffff}
+html[data-theme=dark] .tnav a[aria-current]{border-color:#ffffff}
+html[data-theme=dark] .brand{color:#ffffff}
+html[data-theme=dark] .top{background-image:url(../media/night-sky.webp)}
+html[data-theme=dark] .posts a:hover{box-shadow:0 1px 0 var(--line),0 8px 24px rgba(0,0,0,.35)}
+::selection{color:#fff}
+html[data-theme=dark] ::selection{color:#081024}
+
 .lede{margin:0 0 40px;font-size:18px}
 .posts{list-style:none;padding:0;margin:0;display:grid;gap:8px}
 .posts li{margin:0}
