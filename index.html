@@ -99,6 +99,7 @@ section{margin-bottom:112px;scroll-margin-top:calc(var(--hh) + 32px)}
 .entry:hover h3 a,.entry:hover h3 .t{color:var(--gold)}
 .entry:hover .arr{transform:translate(3px,-3px)}
 .entry p{margin:8px 0 0;font-size:15px}
+.entry p a{position:relative;z-index:1}
 .sub{position:relative;z-index:1;display:flex;gap:16px;margin-top:10px;font-size:14px;font-weight:500}
 .sub a{color:var(--ink)}
 .sub a:hover{color:var(--gold)}
@@ -230,6 +231,15 @@ section{margin-bottom:112px;scroll-margin-top:calc(var(--hh) + 32px)}
           <h3><a href="nebula/index.html">Nebula Generator<span class="arr" aria-hidden="true">&#8599;</span></a></h3>
           <p>A browser tool I wrote that draws space nebulas from noise functions, with no images or assets. It layers fractal value noise, warps it to get the swirl, mixes five colours with a per-pixel formula, then adds stars and light rays. Pick a preset or your own colours, then download a 1920 by 1080 PNG or record a short video. I also wrote a Python version for longer videos.</p>
           <div class="sub"><a href="nebula/index.html">Try it live</a></div>
+        </div>
+      </li>
+      <li class="entry">
+        <img class="thumb" src="media/kakaslides-editor.webp" width="1280" height="720" alt="Kakaslides Editor: a red title card in the preview above a timeline of slides, music and voice" loading="lazy">
+        <div>
+          <h3><a href="https://github.com/opooladaniel/kakaslides-editor">Kakaslides Editor<span class="arr" aria-hidden="true">&#8599;</span></a></h3>
+          <p>A desktop video editor I built for animated title cards, transitions and web-novel slideshows. It started from <a href="https://github.com/branlok/kakaslides">Kakaslides</a>, branlok's web app for Monogatari-style cards, and adds text animations, camera moves, transitions, layers with keyframes, music with beat sync, captions from speech and frame-by-frame export to MP4.</p>
+          <p>Built with Electron, React, TypeScript, Vite, Zustand, FFmpeg, and Whisper running locally through Transformers.js.</p>
+          <div class="sub"><a href="https://github.com/opooladaniel/kakaslides-editor">Source code</a></div>
         </div>
       </li>
       <li class="entry">
